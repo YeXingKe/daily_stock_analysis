@@ -1,0 +1,54 @@
+# 股票日常分析系统配置
+
+# 新闻源
+news:
+  sources:
+    - name: 东方财富
+      type: eastmoney
+      enabled: true
+    - name: 财联社
+      type: cls
+      enabled: true
+    - name: Reuters
+      type: rss
+      url: https://feeds.reuters.com/reuters/businessNews
+      enabled: false
+    - name: CNBC
+      type: rss
+      url: https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114
+      enabled: false
+
+  max_items_per_source: 10
+
+# 分析参数
+analysis:
+  # 基本面阈值
+  fundamental:
+    pe_low: 10
+    pe_high: 50
+    pb_low: 1
+    pb_high: 5
+    roe_min: 0.08
+
+  # 技术面参数
+  technical:
+    ma_short: 5
+    ma_mid: 20
+    ma_long: 60
+    rsi_period: 14
+    rsi_oversold: 30
+    rsi_overbought: 70
+    macd_fast: 12
+    macd_slow: 26
+    macd_signal: 9
+
+# LLM 分析提示词风格
+llm:
+  role: 资深A股操盘手
+  max_tokens: 4096
+  temperature: 0.3
+
+# 可视化
+visualization:
+  chart_days: 120
+  theme: plotly_white
